@@ -1,5 +1,5 @@
 resource "aws_wafv2_web_acl" "httpbin" {
-  name = "tf_waf_sandbox"
+  name  = "tf_waf_sandbox"
   scope = "REGIONAL"
 
   default_action {
@@ -8,8 +8,8 @@ resource "aws_wafv2_web_acl" "httpbin" {
 
   visibility_config {
     cloudwatch_metrics_enabled = false
-    metric_name = "tf_waf_sandbox"
-    sampled_requests_enabled = true
+    metric_name                = "tf_waf_sandbox"
+    sampled_requests_enabled   = true
   }
 
   rule {
@@ -44,5 +44,5 @@ resource "aws_wafv2_web_acl" "httpbin" {
 
 resource "aws_wafv2_web_acl_association" "httpbin" {
   resource_arn = aws_alb.httpbin.arn
-  web_acl_arn = aws_wafv2_web_acl.httpbin.arn
+  web_acl_arn  = aws_wafv2_web_acl.httpbin.arn
 }
